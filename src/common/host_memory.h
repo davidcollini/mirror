@@ -74,12 +74,13 @@ public:
     }
 
 private:
-    size_t backing_size{};
-    size_t virtual_size{};
-
     // Low level handler for the platform dependent memory routines
+#ifndef __OPENORBIS__
     class Impl;
     std::unique_ptr<Impl> impl;
+#endif
+    size_t backing_size{};
+    size_t virtual_size{};
     u8* backing_base{};
     u8* virtual_base{};
     size_t virtual_base_offset{};
