@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: Copyright 2025 Eden Emulator Project
+// SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // SPDX-FileCopyrightText: Copyright 2024 yuzu Emulator Project
@@ -33,7 +33,6 @@ public:
 
 private:
     void OnButtonStateChanged();
-    void ThreadLoop();
 
 private:
     WindowSystem& m_window_system;
@@ -51,8 +50,7 @@ private:
     bool m_capture_button_long_sent{};
     bool m_power_button_long_sent{};
 
-    std::thread m_thread;
-    std::atomic<bool> m_stop{false};
+    std::jthread m_thread;
     std::condition_variable m_cv;
     std::mutex m_mutex;
 };
