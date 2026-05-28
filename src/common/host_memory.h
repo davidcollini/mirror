@@ -77,7 +77,7 @@ private:
     size_t backing_size{};
     size_t virtual_size{};
 
-#if !(defined(__OPENORBIS__) || defined(__managarm__))
+#if !defined(__OPENORBIS__)
     // Low level handler for the platform dependent memory routines
     class Impl;
     std::unique_ptr<Impl> impl;
@@ -86,7 +86,7 @@ private:
     u8* virtual_base{};
     size_t virtual_base_offset{};
 // Windows requires it for kernels whom lack proper support for some functions!
-#if defined(__OPENORBIS__) || defined(__managarm__) || defined(_WIN32)
+#if defined(__OPENORBIS__) || defined(_WIN32)
     std::optional<Common::VirtualBuffer<u8>> fallback_buffer;
 #endif
 };
